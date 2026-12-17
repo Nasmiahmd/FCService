@@ -33,28 +33,54 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(dto.password, 12);
 
-    const { tenant, user } = await this.prisma.$transaction(async (tx) => {
-      const tenant = await tx.tenant.create({
-        data: {
-          name: dto.tenantName,
-          slug: dto.tenantSlug,
-        },
-      });
+    const { tenant, branch, user } = await this.prisma.$transaction(
+      async (tx) => {
+        const tenant = await tx.tenant.create({
+          data: {
+            name: dto.tenantName,
+            slug: dto.tenantSlug,
+          },
+        });
 
-      const user = await tx.user.create({
-        data: {
-          tenantId: tenant.id,
-          email: dto.email.toLowerCase(),
-          fullName: dto.fullName,
-          passwordHash,
-          role: 'OWNER',
-        },
-      });
+        // Requirement ID-01: Auto-create a default branch ("Rule No.1")
+        const branch = await tx.branch.create({
+          data: {
+            tenantId: tenant.id,
+            name: 'Main Branch',
+            code: 'MAIN',
+            isActive: true,
+          },
+        });
 
-      return { tenant, user };
-    });
+        const user = await tx.user.create({
+          data: {
+            tenantId: tenant.id,
+            email: dto.email.toLowerCase(),
+            fullName: dto.fullName,
+            passwordHash,
+            role: 'OWNER',
+          },
+        });
 
-    return this.signToken(user.id, tenant.id, user.email, user.role);
+        return { tenant, branch, user };
+      },
+    );
+
+    const auth = await this.signToken(
+      user.id,
+      tenant.id,
+      user.email,
+      user.role,
+    );
+
+    return {
+      ...auth,
+      defaultBranch: {
+        id: branch.id,
+        name: branch.name,
+        code: branch.code,
+      },
+    };
   }
 
   async login(dto: LoginDto) {

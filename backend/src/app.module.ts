@@ -6,10 +6,13 @@ import { AuthModule } from './auth/auth.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AppConfigModule } from './config/config.module.js';
 import { TenantsModule } from './tenants/tenants.module.js';
+import { BranchesModule } from './branches/branches.module.js';
+import { UsersModule } from './users/users.module.js';
+
 
 
 @Module({
-  imports: [AppConfigModule, PrismaModule, AuthModule, AuditModule, TenantsModule],
+  imports: [AppConfigModule, PrismaModule, AuthModule, AuditModule, TenantsModule, BranchesModule, UsersModule],
   controllers: [AppController],
   providers: [AppService],
 })
