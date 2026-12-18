@@ -10,10 +10,12 @@ import { BranchesModule } from './branches/branches.module.js';
 import { UsersModule } from './users/users.module.js';
 import { PermissionsModule } from './permissions/permissions.module.js';
 import { StaffSchedulesModule } from './staff-schedules/staff-schedules.module.js';
-
+import { CustomersModule } from './customers/customers.module.js';
+import { VehiclesModule } from './vehicles/vehicles.module.js';
+import { BaysModule } from './bays/bays.module.js';
 
 @Module({
-  imports: [AppConfigModule, PrismaModule, AuthModule, AuditModule, TenantsModule, BranchesModule, UsersModule, PermissionsModule, StaffSchedulesModule],
+  imports: [AppConfigModule, PrismaModule, AuthModule, AuditModule, TenantsModule, BranchesModule, UsersModule, PermissionsModule, StaffSchedulesModule, CustomersModule, VehiclesModule, BaysModule],
   controllers: [AppController],
   providers: [AppService],
 })
