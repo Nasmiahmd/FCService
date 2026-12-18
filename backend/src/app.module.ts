@@ -13,9 +13,10 @@ import { StaffSchedulesModule } from './staff-schedules/staff-schedules.module.j
 import { CustomersModule } from './customers/customers.module.js';
 import { VehiclesModule } from './vehicles/vehicles.module.js';
 import { BaysModule } from './bays/bays.module.js';
+import { BookingsModule } from './bookings/bookings.module.js';
 
 @Module({
-  imports: [AppConfigModule, PrismaModule, AuthModule, AuditModule, TenantsModule, BranchesModule, UsersModule, PermissionsModule, StaffSchedulesModule, CustomersModule, VehiclesModule, BaysModule],
+  imports: [AppConfigModule, PrismaModule, AuthModule, AuditModule, TenantsModule, BranchesModule, UsersModule, PermissionsModule, StaffSchedulesModule, CustomersModule, VehiclesModule, BaysModule, BookingsModule],
   controllers: [AppController],
   providers: [AppService],
 })
